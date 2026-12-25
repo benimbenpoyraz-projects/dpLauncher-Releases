@@ -15,7 +15,7 @@ Download the version compatible with your operating system from the Releases pag
 
 ### Windows
 
-**Supported systems:** Windows 10 and Windows 11
+**Supported systems:** Windows 10 and Windows 11 (Older Windows Systems Weren't Tested)
 
 - Installer: `dpLauncher_v7_Setup.exe`
 - Architecture: Windows-compatible build
