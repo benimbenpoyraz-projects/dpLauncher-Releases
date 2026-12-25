@@ -79,8 +79,14 @@ Get the latest available versions and installation packages.
 
 ## ScreenShots (From The MacOS dpLauncher)
 
+## Home Screen
+<img width="1920" height="932" alt="Ekran Resmi 2026-12-26 00 21 37" src="https://github.com/user-attachments/assets/0d8a556d-f2d3-4007-b320-aa17043eaa26" />
 
+## Skins Tab
 
+<img width="1920" height="932" alt="Ekran Resmi 2026-12-26 00 34 42" src="https://github.com/user-attachments/assets/815d14ca-d74f-4ef1-899d-cfa833f134ef" />
+
+- More Screenshots At 
 ---
 
 **dpLauncher v7 — One launcher, two platforms.**
