@@ -1,4 +1,4 @@
-<img width="92" height="92" alt="logo" src="https://github.com/user-attachments/assets/8229eb10-6184-47e1-8273-32c606bd1857" />
+<img width="95" height="92" alt="logo" src="https://github.com/user-attachments/assets/8229eb10-6184-47e1-8273-32c606bd1857" />
 
 
 ## dpLauncher V7
