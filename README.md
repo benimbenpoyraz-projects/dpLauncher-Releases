@@ -92,6 +92,25 @@ Get the latest available versions and installation packages.
 
 <img width="1920" height="932" alt="Ekran Resmi 2026-12-26 00 34 59" src="https://github.com/user-attachments/assets/00ce3c2f-8ba9-4654-b547-94e8951ab5c2" />
 
+## Resource (Resource Packs)
+
+<img width="1920" height="932" alt="Ekran Resmi 2026-12-26 00 35 34" src="https://github.com/user-attachments/assets/b0c1f23a-dea3-4835-b426-1d9b97a4cdc8" />
+
+## Resource (Shaders)
+
+<img width="1920" height="932" alt="Ekran Resmi 2026-12-26 00 35 41" src="https://github.com/user-attachments/assets/b0a6eec3-97b2-4847-8925-a21811c61c0b" />
+
+## Servers Tab
+
+<img width="1920" height="932" alt="Ekran Resmi 2026-12-26 00 36 00" src="https://github.com/user-attachments/assets/2e21d533-e316-4f6b-af70-1f68249276d4" />
+
+## Version Folder (Button)
+
+<img width="1920" height="932" alt="Ekran Resmi 2026-12-26 00 36 29" src="https://github.com/user-attachments/assets/a6adf6b8-8820-4e5c-8260-faedb7edb143" />
+
+## Settings
+
+<img width="1920" height="932" alt="Ekran Resmi 2026-12-26 00 36 41" src="https://github.com/user-attachments/assets/1fc90b80-ec63-42d1-9340-f4de6717f6e0" />
 
 ---
 
