@@ -3,7 +3,7 @@
 
 ## dpLauncher V7
 
-### A Simple Launcher Built In Rust. <img width="23" height="23" alt="icons8-rust-programming-language-64" src="https://github.com/user-attachments/assets/bf8c8e0e-8baa-4ed7-8a7d-3e6cd9952f30" />
+### A Simple Launcher Built In Rust. <img width="23" height="23" alt="Rust-Logo" src="https://github.com/user-attachments/assets/bf8c8e0e-8baa-4ed7-8a7d-3e6cd9952f30" />
 
 
 
