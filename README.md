@@ -79,6 +79,8 @@ Get the latest available versions and installation packages.
 
 ## ScreenShots (From The MacOS dpLauncher)
 
+- You Can Find All Screenshots In https://github.com/benimbenpoyraz-projects/dpLauncher-v7/tree/main/ScreenShots
+
 ## Home Screen
 <img width="1920" height="932" alt="Ekran Resmi 2026-12-26 00 21 37" src="https://github.com/user-attachments/assets/0d8a556d-f2d3-4007-b320-aa17043eaa26" />
 
