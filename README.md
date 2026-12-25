@@ -25,7 +25,9 @@ Download the version compatible with your operating system from the Releases pag
 ## Installer Screenshot
 <img width="573" height="438" alt="Ekran görüntüsü 2026-12-25 225923" src="https://github.com/user-attachments/assets/38c8dbc2-e655-4a0b-afb0-bcc5511c9e26" />
 
+
 [**Download for Windows →**](https://github.com/benimbenpoyraz-projects/dpLauncher-v7/releases)
+##
 
 ### macOS
 
