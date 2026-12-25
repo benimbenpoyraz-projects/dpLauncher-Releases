@@ -7,7 +7,7 @@
 
 
 
-Welcome to **dpLauncher v7**! A desktop launcher project available for both Windows and macOS.
+Welcome to **dpLauncher v7**! A lightweight desktop launcher project available for both Windows and MacOS.
 
 Download the version compatible with your operating system from the Releases page.
 
