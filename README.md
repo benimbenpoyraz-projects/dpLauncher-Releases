@@ -33,6 +33,7 @@ Download the version compatible with your operating system from the Releases pag
 ## Installer Screenshot
  <img width="655" height="424" alt="Ekran Resmi 2026-12-25 23 23 13" src="https://github.com/user-attachments/assets/35076769-210d-4393-bc2c-767807111b4d" />
 
+##
 
 One DMG package for both Intel and Apple Silicon Macs.
 
