@@ -20,6 +20,7 @@ Download the version compatible with your operating system from the Releases pag
 **Supported systems:** Windows 10 and Windows 11 (Older Windows Systems Weren't Tested)
 
 - Installer: `dpLauncher_v7_Setup.exe`
+- If An Older Version of dpLauncher is installed dpLauncher will detect and got to upgrade mode
 - Architecture: Windows-compatible build
 
 [**Download for Windows →**](https://github.com/benimbenpoyraz-projects/dpLauncher-v7/releases)
