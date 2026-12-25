@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dpLauncher v7</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body class="dark glass">
+  <div class="app-shell">
+    <!-- Classic dpLauncher v7 Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <!-- Clickable Header Card (opens About & System Specs) -->
+        <button class="header-card" id="btnSpecsModal" title="Bilgi & Sistem Özellikleri" data-i18n-title="specsTitle">
+          <div class="header-logo-box">
+            <img src="/logo.png" alt="dpLauncher" class="header-logo-img" />
+          </div>
+          <span class="header-title">dpLauncher v7</span>
+          <span class="header-chevron">⌄</span>
+        </button>
+
+        <!-- Big Accent Gradient Launch Button in Sidebar (Classic Position!) -->
+        <button id="btnLaunch" class="btn-launch-sidebar">
+          <span class="launch-play">▶</span>
+          <span id="launchBtnLabel" data-i18n="launch">Oyunu Başlat</span>
+        </button>
+
+        <!-- Classic Nav Pills -->
+        <nav class="nav">
+          <button class="nav-btn active" data-tab="home"><span class="nav-ico">🏠</span><span data-i18n="home">Ana Ekran</span></button>
+          <button class="nav-btn" data-tab="skins"><span class="nav-ico">👤</span><span data-i18n="skins">Skin (Karakter)</span></button>
+          <button class="nav-btn" data-tab="mods"><span class="nav-ico">🧩</span><span data-i18n="mods">Modlar</span></button>
+          <button class="nav-btn" data-tab="resources"><span class="nav-ico">🎨</span><span data-i18n="resources">Kaynaklar</span></button>
+          <button class="nav-btn" data-tab="servers"><span class="nav-ico">🌐</span><span data-i18n="servers">Sunucular</span></button>
+          <button class="nav-folder-btn" id="btnOpenProfileFolder"><span class="nav-ico">📁</span><span data-i18n="folder">Sürüm Klasörü</span></button>
+          <button class="nav-btn" data-tab="settings"><span class="nav-ico">⚙</span><span data-i18n="settings">Ayarlar</span></button>
+        </nav>
+      </div>
+
+      <!-- Classic Theme Toggle Footer Card -->
+      <div class="theme-footer-card" id="btnThemeCard">
+        <div class="theme-icon-box" id="themeIconBox">🌙</div>
+        <span class="theme-label" id="themeLabel" data-i18n="darkTheme">Koyu Tema</span>
+        <input type="checkbox" id="chkSidebarTheme" class="switch" checked />
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- 1. HOME SCREEN (Classic dpLauncher v7 Layout) -->
+      <section id="tab-home" class="tab-panel active">
+        <!-- Top Language Row with Accent Dropdown + Flag -->
+        <div class="lang-row">
+          <span class="lang-label" data-i18n="langText">Dil / Language:</span>
+          <select id="langSelect" class="accent-pill-select"></select>
+          <div id="flagBox" class="flag-box" title="Language"></div>
+        </div>
+
+        <!-- Big Section Header with Vertical Accent Bar -->
+        <div class="section-title-bar">
+          <div class="accent-vbar"></div>
+          <h1 data-i18n="profileMgmt">Profil & Sürüm Yönetimi</h1>
+        </div>
+
+        <!-- Username & Microsoft Login Card -->
+        <div class="card row-card">
+          <div class="row-card-left">
+            <div class="u-top-row">
+              <span class="card-title-lg" data-i18n="username">Kullanıcı Adı:</span>
+              <span id="msOrigBadge" class="ms-orig-badge hidden" data-i18n="msOrigBadge">Microsoft (Orijinal)</span>
+            </div>
+            <div id="accountSubtitle" class="card-sub" data-i18n="accountSubOffline">Çevrimdışı oyuncu adı veya resmi Microsoft hesabınızla giriş yapın.</div>
+          </div>
+          <div class="row-card-right">
+            <input id="inputUsername" class="capsule-input" type="text" placeholder="Kullanıcı Adı" data-i18n-placeholder="usernamePlaceholder" maxlength="24" />
+            <button id="btnMsLogin" class="pill-btn-accent">
+              <span class="ms-grid"><span></span><span></span><span></span><span></span></span>
+              <span data-i18n="msLogin">Microsoft Girişi</span>
+            </button>
+            <button id="btnMsLogout" class="pill-btn-card hidden" data-i18n="msLogout">✖ Çıkış Yap</button>
+          </div>
+        </div>
+
+        <!-- Profile / Version Selection Card -->
+        <div class="card row-card">
+          <div class="row-card-left">
+            <span class="card-title-lg" data-i18n="versionSel">Profil / Sürüm Seç:</span>
+          </div>
+          <div class="row-card-right">
+            <select id="profileSelect" class="accent-pill-select wide-select"></select>
+            <button id="btnNewProfile" class="pill-btn-card" title="Yeni Profil Oluştur" data-i18n="newBtn" data-i18n-title="newProfileTitle">+ Yeni</button>
+            <button id="btnDeleteProfile" class="pill-btn-icon" title="Profili Sil" data-i18n-title="deleteProfileTitle">🗑️</button>
+          </div>
+        </div>
+
+        <!-- Status & Live Rust Download Progress Card -->
+        <div id="progressCard" class="card status-card">
+          <div class="progress-header">
+            <span id="progressMessage" class="status-text" data-i18n="ready">Hazır!</span>
+            <span id="progressSpeed" class="speed-pill">Rust 32x</span>
+          </div>
+          <div id="progressTrackWrap" class="hidden">
+            <div class="progress-track">
+              <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-footer">
+              <span id="progressPct">0%</span>
+              <button id="btnToggleLog" class="link-btn" data-i18n="consoleLogs">Konsol Logları</button>
+            </div>
+          </div>
+          <pre id="consoleLog" class="console-log hidden"></pre>
+        </div>
+      </section>
+
+      <!-- 2. SKINS SCREEN -->
+      <section id="tab-skins" class="tab-panel">
+        <div class="section-title-bar">
+          <div class="accent-vbar"></div>
+          <h1 data-i18n="skins">Skin (Karakter)</h1>
+        </div>
+        <div class="grid-2 skin-grid">
+          <div class="card skin-stage-card">
+            <canvas id="skinCanvas" width="310" height="370"></canvas>
+            <div class="row-gap" style="margin-top:10px;">
+              <button id="btnSkinWalk" class="pill-btn-card" data-i18n="skinWalk">🏃 Yürüme</button>
+              <button id="btnSkinReset" class="pill-btn-card" data-i18n="skinReset">🗑️ Sıfırla</button>
+            </div>
+          </div>
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-title-md" data-i18n="charModel">Karakter Modeli:</div>
+              <div class="segmented" style="margin-top:10px;">
+                <button class="seg-btn active" id="btnModelClassic" data-i18n="modelClassic">Classic (Steve)</button>
+                <button class="seg-btn" id="btnModelSlim" data-i18n="modelSlim">Slim (Alex)</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title-md" data-i18n="uploadSkinTitle">Bilgisayardan Skin (.png) Yükle:</div>
+              <button id="btnPickSkin" class="pill-btn-accent full-width" style="margin-top:12px;" data-i18n="pickSkinBtn">🖼️ PNG Skin Dosyası Seç</button>
+            </div>
+            <div class="card">
+              <div class="card-title-md" data-i18n="fetchMojangTitle">Mojang Oyuncu Adından Skin Çek:</div>
+              <div class="row-gap" style="margin-top:12px;">
+                <input id="inputMojangSkin" class="capsule-input" style="flex:1;width:auto;" placeholder="Oyuncu adı..." data-i18n-placeholder="playerNamePlaceholder" />
+                <button id="btnFetchMojangSkin" class="pill-btn-accent" data-i18n="fetchBtn">Çek</button>
+              </div>
+              <div id="skinStatus" class="card-sub" style="margin-top:8px;"></div>
+            </div>
+            <div class="card">
+              <div class="toggle-row" style="padding:0;border:none;">
+                <div>
+                  <div class="card-title-md" data-i18n="offlineSkinPackTitle">Çevrimdışı Skin Kaynak Paketi</div>
+                  <div class="card-sub" data-i18n="offlineSkinPackSub">Yalnızca çevrimdışı modda senin UUID slotunu değiştirir (Microsoft girişinde otomatik kapanır).</div>
+                </div>
+                <input type="checkbox" id="chkOfflineSkinPack" class="switch" checked />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MODS SCREEN -->
+      <section id="tab-mods" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <div class="section-title-bar" style="margin-bottom:8px;">
+              <div class="accent-vbar"></div>
+              <h1 data-i18n="installedModsTitle">Yüklü Modlar</h1>
+            </div>
+            <div class="row-gap">
+              <span class="lang-label" data-i18n="profileLabel">Profil:</span>
+              <select id="modsProfileSelect" class="accent-pill-select"></select>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button id="btnBrowseMods" class="pill-btn-accent" data-i18n="browseModsBtn">⬇ Mod Yükle</button>
+            <button id="btnUpdateMods" class="pill-btn-card" data-i18n="updateModsBtn">🔄 Modları Güncelle</button>
+            <button id="btnAddModJar" class="pill-btn-card" data-i18n="addModJarBtn">+ Dosyadan Seç (.jar)</button>
+            <button id="btnOpenModsFolder" class="pill-btn-card" data-i18n="openFolderBtn">📁 Klasörü Aç</button>
+          </div>
+        </div>
+        <div id="modsList" class="items-grid"></div>
+      </section>
+
+      <!-- 4. RESOURCES SCREEN -->
+      <section id="tab-resources" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <div class="section-title-bar" style="margin-bottom:8px;">
+              <div class="accent-vbar"></div>
+              <h1 data-i18n="resourcesCenterTitle">Kaynak & Gölgelendirici (Shader) Merkezi</h1>
+            </div>
+            <div class="row-gap" style="margin-bottom:10px;">
+              <span class="lang-label" data-i18n="profileLabel">Profil:</span>
+              <select id="resourcesProfileSelect" class="accent-pill-select"></select>
+            </div>
+            <div class="segmented" style="width:340px;">
+              <button class="seg-btn active" id="btnSubResPack" data-i18n="resourcePackTab">Kaynak Paketi</button>
+              <button class="seg-btn" id="btnSubShader" data-i18n="shaderTab">Gölgelendirici (Shader)</button>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button id="btnBrowseResources" class="pill-btn-accent" data-i18n="browseResourcesBtn">⬇ Modrinth'ten Yükle</button>
+            <button id="btnAddResourceZip" class="pill-btn-card" data-i18n="addZipBtn">+ .zip Ekle</button>
+            <button id="btnOpenResourcesFolder" class="pill-btn-card" data-i18n="openFolderBtn">📁 Klasörü Aç</button>
+          </div>
+        </div>
+        <div id="resourcesList" class="items-grid"></div>
+      </section>
+
+      <!-- 4.5 SERVERS & VOICE CHAT SCREEN -->
+      <section id="tab-servers" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <div class="section-title-bar" style="margin-bottom:4px;">
+              <div class="accent-vbar"></div>
+              <h1 data-i18n="serversTitle">Ücretsiz Sunucu &amp; Sesli Sohbet</h1>
+            </div>
+            <div class="card-sub" data-i18n="serversSub">PC'nden ücretsiz sunucu barındır, 3D Proximity Voice Chat kur ve IP korumalı tünelle paylaş.</div>
+          </div>
+          <div class="head-actions">
+            <button id="btnNewServer" class="pill-btn-accent" data-i18n="newServerBtn">+ Sunucu Oluştur</button>
+            <button id="btnInstallClientVC" class="pill-btn-card" data-i18n="installVcBtn">🎙️ Profile Voice Chat Kur</button>
+            <button id="btnToggleTunnel" class="pill-btn-card" data-i18n="tunnelBtn">🛡️ Genel Tünel (playit.gg)</button>
+            <button id="btnOpenAternos" class="pill-btn-card">☁️ Aternos</button>
+          </div>
+        </div>
+
+        <div id="tunnelBanner" class="card row-card hidden" style="padding:12px 18px;margin-bottom:14px;">
+          <div class="row-card-left">
+            <span class="card-title-md" data-i18n="tunnelActive">🛡️ IP Korumalı Tünel Aktif</span>
+            <div id="tunnelStatusText" class="card-sub" data-i18n="connecting">Bağlanıyor...</div>
+          </div>
+          <button id="btnStopTunnel" class="pill-btn-card" data-i18n="stopTunnelBtn">⏹ Tüneli Durdur</button>
+        </div>
+
+        <div id="serversList" class="stack-col" style="margin-bottom:18px;"></div>
+
+        <!-- Live Server Console -->
+        <div class="card">
+          <div class="row-card" style="margin-bottom:10px;padding:0;background:none;border:none;box-shadow:none;">
+            <span class="card-title-md" data-i18n="serverConsole">💻 Sunucu &amp; Tünel Konsolu</span>
+            <div class="row-gap">
+              <select id="consoleServerSelect" class="capsule-select" style="height:34px;"></select>
+              <button id="btnClearServerLog" class="pill-btn-card" style="height:34px;" data-i18n="clearBtn">Temizle</button>
+            </div>
+          </div>
+          <pre id="serverConsoleLog" class="console-log" style="max-height:200px;min-height:110px;"></pre>
+          <div class="row-gap" style="margin-top:10px;">
+            <input id="serverCmdInput" class="capsule-input" style="flex:1;width:auto;height:38px;" placeholder="op Player, gamemode creative Player, say Hello..." />
+            <button id="btnSendServerCmd" class="pill-btn-accent" style="height:38px;" data-i18n="sendBtn">Gönder</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SETTINGS SCREEN -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="section-head">
+          <div class="section-title-bar" style="margin-bottom:0;">
+            <div class="accent-vbar"></div>
+            <h1 data-i18n="settingsTitle">Gelişmiş Ayarlar</h1>
+          </div>
+          <button id="btnSaveSettings" class="pill-btn-accent" data-i18n="saveBtn">Kaydet ve Listeyi Yenile</button>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title-md" style="margin-bottom:10px;" data-i18n="appearanceTheme">Görünüm & Tema</div>
+          <div class="toggle-row">
+            <span data-i18n="darkModeText">Karanlık Mod (Dark Mode)</span>
+            <input type="checkbox" id="chkDarkMode" class="switch" />
+          </div>
+          <div class="toggle-row">
+            <span data-i18n="paleModeText">Sade Görünüm (Gölge &amp; Efekt Kapalı)</span>
+            <input type="checkbox" id="chkPaleMode" class="switch" />
+          </div>
+          <div class="field-label" style="margin-top:14px;" data-i18n="accentPaletteLabel">Vurgu Rengi Paleti:</div>
+          <div id="accentPaletteRow" class="palette-row"></div>
+          <div class="row-gap" style="margin-top:12px;">
+            <label class="pill-btn-accent" style="cursor:pointer;">
+              <span data-i18n="customColorBtn">🎨 Özel Renk Seç</span>
+              <input type="color" id="customColorPicker" style="width:0;height:0;opacity:0;position:absolute;" />
+            </label>
+            <span id="customColorHex" class="card-sub" style="margin-top:0;"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-md" style="margin-bottom:10px;" data-i18n="gameSettings">Oyun Ayarları</div>
+          <div class="toggle-row">
+            <span data-i18n="snapshotText">Snapshot Sürümünü Göster</span>
+            <input type="checkbox" id="chkSnapshots" class="switch" />
+          </div>
+          <div class="toggle-row">
+            <span data-i18n="betaText">Alpha / Beta Sürümünü Göster</span>
+            <input type="checkbox" id="chkBetas" class="switch" />
+          </div>
+          <div class="toggle-row">
+            <span data-i18n="autoUpdateModsText">Modları Otomatik Güncelle (Başlatmadan Önce)</span>
+            <input type="checkbox" id="chkAutoUpdateMods" class="switch" checked />
+          </div>
+          <div style="margin-top:14px;">
+            <label class="field-label"><span data-i18n="ramLimit">RAM Sınırı:</span> <strong id="ramValueLabel">4G</strong></label>
+            <input type="range" id="ramSlider" min="2" max="16" step="1" value="4" class="slider" />
+          </div>
+          <div style="margin-top:14px;">
+            <label class="field-label" data-i18n="javaText">Java Sürümü Seçin:</label>
+            <div class="row-gap">
+              <select id="javaSelect" class="capsule-select" style="flex:1;"></select>
+              <button id="btnPickJava" class="pill-btn-card" data-i18n="browseBtn">Gözat...</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: New Local Server -->
+  <div id="modalNewServer" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="newServerModalTitle">Yeni Ücretsiz Sunucu Oluştur</h3>
+        <button class="modal-close" data-close="modalNewServer">✕</button>
+      </div>
+      <label class="field-label" data-i18n="serverNameLabel">Sunucu Adı:</label>
+      <input id="nsName" class="capsule-input full-width" placeholder="Örn: Arkadaşlarla Survival" data-i18n-placeholder="serverNamePlaceholder" />
+      <div class="row-gap" style="margin-top:12px;">
+        <div style="flex:1;">
+          <label class="field-label" data-i18n="mcVersionLabel">Minecraft Sürümü:</label>
+          <select id="nsVersion" class="capsule-select full-width"></select>
+        </div>
+        <div style="flex:1;">
+          <label class="field-label" data-i18n="serverTypeLabel">Sunucu Türü:</label>
+          <select id="nsType" class="capsule-select full-width">
+            <option value="Paper" data-i18n="srvPaper">Paper (Hızlı + Plugin + VC)</option>
+            <option value="Fabric" data-i18n="srvFabric">Fabric (Modlu + VC)</option>
+            <option value="Vanilla" data-i18n="srvVanilla">Vanilla (Saf)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-gap" style="margin-top:12px;">
+        <div style="flex:1;">
+          <label class="field-label" data-i18n="ramGbLabel">RAM (GB):</label>
+          <input id="nsRam" type="number" min="1" max="16" value="3" class="capsule-input full-width" />
+        </div>
+        <div style="flex:1;">
+          <label class="field-label" data-i18n="portLabel">Port:</label>
+          <input id="nsPort" type="number" min="1024" max="65535" value="25565" class="capsule-input full-width" />
+        </div>
+        <div style="flex:1;">
+          <label class="field-label" data-i18n="maxPlayersLabel">Maks. Oyuncu:</label>
+          <input id="nsMaxPlayers" type="number" min="2" max="100" value="10" class="capsule-input full-width" />
+        </div>
+      </div>
+      <div class="toggle-row" style="margin-top:10px;">
+        <span data-i18n="vcToggleLabel">🎙️ 3D Proximity Voice Chat (Simple Voice Chat)</span>
+        <input type="checkbox" id="nsVoiceChat" class="switch" checked />
+      </div>
+      <div class="toggle-row">
+        <span data-i18n="crackedToggleLabel">Çevrimdışı / Cracked Oyuncular Katılabilsin</span>
+        <input type="checkbox" id="nsCracked" class="switch" checked />
+      </div>
+      <div class="modal-actions">
+        <button class="pill-btn-card" data-close="modalNewServer" data-i18n="cancelBtn">İptal</button>
+        <button id="btnConfirmNewServer" class="pill-btn-accent" data-i18n="createDownloadBtn">Oluştur &amp; İndir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: New Profile -->
+  <div id="modalNewProfile" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="newProfileTitle">Yeni Profil Oluştur</h3>
+        <button class="modal-close" data-close="modalNewProfile">✕</button>
+      </div>
+      <label class="field-label" data-i18n="profileNameLabel">Profil Adı:</label>
+      <input id="npName" class="capsule-input full-width" placeholder="Örn: Fabric 1.21.4" data-i18n-placeholder="profileNamePlaceholder" />
+      <label class="field-label" style="margin-top:12px;" data-i18n="mcVersionLabel">Minecraft Sürümü:</label>
+      <select id="npVersion" class="capsule-select full-width"></select>
+      <label class="field-label" style="margin-top:12px;" data-i18n="modLoaderLabel">Mod Yükleyici (Loader):</label>
+      <select id="npLoader" class="capsule-select full-width">
+        <option value="Vanilla (Saf)" data-i18n="loaderVanilla">Vanilla (Saf)</option>
+        <option value="Fabric" data-i18n="loaderFabric">Fabric (Önerilen)</option>
+        <option value="Quilt">Quilt</option>
+        <option value="Forge">Forge</option>
+        <option value="NeoForge">NeoForge</option>
+      </select>
+      <div class="modal-actions">
+        <button class="pill-btn-card" data-close="modalNewProfile" data-i18n="cancelBtn">İptal</button>
+        <button id="btnConfirmNewProfile" class="pill-btn-accent" data-i18n="createBtn">Oluştur</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Modrinth Browser -->
+  <div id="modalModrinth" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3 id="modrinthTitle" data-i18n="mrTitleDefault">Modrinth Tarayıcı</h3>
+        <button class="modal-close" data-close="modalModrinth">✕</button>
+      </div>
+      <div class="row-gap" style="margin-bottom:12px;">
+        <input id="modrinthQuery" class="capsule-input" style="flex:1;width:auto;" placeholder="Mod, kaynak paketi veya shader ara (ör: Sodium, Iris, BSL)..." data-i18n-placeholder="mrSearchPlaceholder" />
+        <label class="check-inline"><input type="checkbox" id="chkModrinthFilter" checked /> <span data-i18n="mrCompatible">Profil uyumlu</span></label>
+        <button id="btnModrinthSearch" class="pill-btn-accent" data-i18n="searchBtn">Ara</button>
+      </div>
+      <div id="modrinthResults" class="modrinth-results"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Microsoft Device Code -->
+  <div id="modalMsAuth" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="msLogin">Microsoft Girişi</h3>
+        <button class="modal-close" data-close="modalMsAuth">✕</button>
+      </div>
+      <p class="card-sub" data-i18n="msAuthInstruction">Açılan tarayıcı penceresinde aşağıdaki kodu girin:</p>
+      <div id="msDeviceCode" class="device-code-box">--------</div>
+      <div id="msAuthStatus" class="card-sub" style="text-align:center;" data-i18n="msWaiting">Onay bekleniyor...</div>
+      <div class="modal-actions">
+        <button id="btnCopyCode" class="pill-btn-accent" data-i18n="copyCodeBtn">Kodu Kopyala</button>
+        <button class="pill-btn-card" data-close="modalMsAuth" data-i18n="closeBtn">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: About & System Specs -->
+  <div id="modalSpecs" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="specsModalTitle">dpLauncher v7 — Bilgi & Sistem Özellikleri</h3>
+        <button class="modal-close" data-close="modalSpecs">✕</button>
+      </div>
+      <div id="specsBody" class="specs-list"></div>
+      <div class="modal-actions">
+        <button class="pill-btn-accent" data-close="modalSpecs" data-i18n="closeBtn">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
