@@ -22,6 +22,8 @@ Download the version compatible with your operating system from the Releases pag
 - Installer: `dpLauncher_v7_Setup.exe`
 - If An Older Version of dpLauncher is installed dpLauncher will detect and got to upgrade mode
 - Architecture: Windows-compatible build
+## Installer Screenshot
+<img width="573" height="438" alt="Ekran görüntüsü 2026-12-25 225923" src="https://github.com/user-attachments/assets/38c8dbc2-e655-4a0b-afb0-bcc5511c9e26" />
 
 [**Download for Windows →**](https://github.com/benimbenpoyraz-projects/dpLauncher-v7/releases)
 
