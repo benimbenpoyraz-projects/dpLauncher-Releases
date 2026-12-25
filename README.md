@@ -3,7 +3,8 @@
 
 ## dpLauncher V7
 
-### A Simple Launcher Experience for Windows & macOS
+### A Simple Launcher Built In Rust <img width="20" height="20" alt="120px-Rust_programming_language_black_logo svg" src="https://github.com/user-attachments/assets/777e5f79-4bf0-4031-802d-30c89723d426" />
+
 
 Welcome to **dpLauncher v7**! A desktop launcher project available for both Windows and macOS.
 
