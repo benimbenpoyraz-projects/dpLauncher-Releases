@@ -86,7 +86,11 @@ Get the latest available versions and installation packages.
 
 <img width="1920" height="932" alt="Ekran Resmi 2026-12-26 00 34 42" src="https://github.com/user-attachments/assets/815d14ca-d74f-4ef1-899d-cfa833f134ef" />
 
-- More Screenshots At 
+## Mods Tab
+
+<img width="1920" height="932" alt="Ekran Resmi 2026-12-26 00 34 59" src="https://github.com/user-attachments/assets/00ce3c2f-8ba9-4654-b547-94e8951ab5c2" />
+
+
 ---
 
 **dpLauncher v7 — One launcher, two platforms.**
