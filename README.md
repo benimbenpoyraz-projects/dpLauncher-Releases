@@ -1,4 +1,4 @@
-<img width="1024" height="1024" alt="logo" src="https://github.com/user-attachments/assets/8229eb10-6184-47e1-8273-32c606bd1857" />
+<img width="64" height="64" alt="logo" src="https://github.com/user-attachments/assets/8229eb10-6184-47e1-8273-32c606bd1857" />
 # dpLauncher V7
 
 ### A Simple Launcher Experience for Windows & macOS
