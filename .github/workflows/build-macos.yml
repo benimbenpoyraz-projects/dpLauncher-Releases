@@ -20,6 +20,7 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
       - name: Build .app and .dmg
+        working-directory: MacOS
         run: |
           chmod +x build_mac.sh
           ./build_mac.sh
