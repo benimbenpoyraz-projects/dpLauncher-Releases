@@ -66,7 +66,8 @@ Get the latest available versions and installation packages.
 **Windows**
 1. Download the Windows installer.
 2. Open `dpLauncher_v7_Setup.exe`.
-3. Follow the installation instructions.
+3. Windows Will Say It Protected Your PC Click "More" and Click "Run Anyway"
+4. Follow the installation instructions.
 
 **macOS**
 1. Download the Universal DMG.
@@ -122,3 +123,6 @@ Get the latest available versions and installation packages.
 ---
 
 **dpLauncher v7 — One launcher, two platforms.**
+## Makers
+Doruk Poyraz (App Maker)
+Hüseyin Asaf Duan (Windows Port And Bug fixes)
