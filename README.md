@@ -124,5 +124,7 @@ Get the latest available versions and installation packages.
 
 **dpLauncher v7 — One launcher, two platforms.**
 ## Makers
+
 -Doruk Poyraz (App Maker)
+
 -Hüseyin Asaf Duan (Windows Port And Bug fixes)
