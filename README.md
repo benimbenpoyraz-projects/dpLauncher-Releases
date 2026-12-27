@@ -132,7 +132,7 @@ We take software safety seriously. Always download dpLauncher v7 from the offici
 
 ## Makers
 
-- **Doruk Poyraz** — App Maker
+- **Doruk Poyraz Kaya** — App Maker
 - **Hüseyin Asaf Duan** — Windows Port and Bug Fixes
 
 ---
