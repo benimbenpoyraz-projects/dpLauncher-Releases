@@ -64,7 +64,7 @@ Get the latest available versions and installation packages.
 
 1. Download the Windows installer.
 2. Open `dpLauncher_v7_Setup.exe`.
-3. Windows may say it protected your PC. Click "More info" and then "Run anyway" only if you trust the installer and have verified its source.
+3. Windows may say it protected your PC. Click "More info" and then "Run anyway".
 4. Follow the installation instructions.
 
 **macOS**
